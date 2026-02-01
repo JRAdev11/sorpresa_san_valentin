@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESPONDE CON SINCERIDAD</title>
+    <style>
+        /* CSS: ESTILO Y DISEÑO */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Color rosa pastel de fondo */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden; /* Evita barras de desplazamiento si el botón se va muy lejos */
+        }
+
+        .contenedor {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-si {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+        }
+
+        #btn-no {
+            background-color: #f44336; /* Rojo */
+            color: white;
+            position: absolute; /* Importante para poder moverlo libremente */
+        }
+
+        /* Clase para ocultar elementos */
+        .oculto {
+            display: none;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div id="pantalla-pregunta">
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <button id="btn-si">¡Sí!</button>
+            <button id="btn-no">No</button>
+        </div>
+
+        <div id="pantalla-final" class="oculto">
+            <h1>
+                ¡Sabía que dirías que sí! 💙
+                <br>
+                <span style="font-size: 20px; font-weight: normal;">(Por lo que sea)</span>
+            </h1>
+            <video width="100%" autoplay loop muted playsinline style="max-width: 300px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+                <source src="VF.mp4" type="video/mp4">
+                Tu navegador no soporta la etiqueta de video.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT: LÓGICA
+        
+        // 1. Seleccionamos los elementos del DOM (similar a buscar objetos por ID en Java)
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const pantallaPregunta = document.getElementById('pantalla-pregunta');
+        const pantallaFinal = document.getElementById('pantalla-final');
+
+        // 2. Función para mover el botón "No"
+        const moverBoton = () => {
+            // Calculamos el ancho y alto de la ventana visible
+            const anchoVentana = window.innerWidth;
+            const altoVentana = window.innerHeight;
+
+            // Generamos posiciones aleatorias (Math.random funciona igual que en Java/Python)
+            // Restamos 150px para asegurar que no se salga de la pantalla
+            const nuevoX = Math.random() * (anchoVentana - 150);
+            const nuevoY = Math.random() * (altoVentana - 150);
+
+            // Aplicamos las nuevas coordenadas al estilo del botón
+            btnNo.style.left = nuevoX + 'px';
+            btnNo.style.top = nuevoY + 'px';
+        };
+
+        // 3. Event Listeners (Escuchadores de eventos)
+        
+        // Cuando el mouse entra en el área del botón "No" (mouseover)
+        btnNo.addEventListener('mouseover', moverBoton);
+        
+        // Soporte para móvil (touchstart) por si lo abre en el teléfono
+        btnNo.addEventListener('touchstart', moverBoton);
+
+        // Cuando hace click en "Sí"
+        btnSi.addEventListener('click', () => {
+            pantallaPregunta.classList.add('oculto'); // Oculta la pregunta
+            pantallaFinal.classList.remove('oculto'); // Muestra el mensaje final
+        });
+
+    </script>
+</body>
+</html>
